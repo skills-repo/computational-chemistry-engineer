@@ -1,0 +1,25 @@
+{
+  "_note": "管线预算模板：六类计数单调不增、不越硬上限；plan_only 时 artifacts 不得含凭据。",
+  "stage": "pipeline",
+  "counts": {
+    "requested": 1000,
+    "returned": 1000,
+    "valid": 900,
+    "unique": 800,
+    "docked": 200,
+    "affinity_scored": 50
+  },
+  "hard_limits": {
+    "requested": 1000,
+    "docked": 200,
+    "affinity_scored": 50
+  },
+  "extra_generation": 0,
+  "plan_only": true,
+  "artifacts": [
+    "计划：从头生成 1000 分子 → 有效性过滤 → canonical SMILES 去重 → 选 200 对接 → 50 亲和力打分",
+    "版本绑定：RDKit 2024.03 / AutoDock Vina 1.2.5"
+  ],
+  "service_called": false,
+  "missing_inputs": []
+}

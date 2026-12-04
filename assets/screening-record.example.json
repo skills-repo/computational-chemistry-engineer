@@ -1,0 +1,27 @@
+{
+  "_note": "筛选级联记录模板：替换示例值；每个阶段 input=pass+fail，下一阶段 input=上一阶段 pass。",
+  "stage": "docking",
+  "molecule": {
+    "name": "<化合物名或ID>",
+    "smiles": "<canonical SMILES>",
+    "pubchem_cid": "<先查后算，不猜>",
+    "sanitize_ok": true,
+    "lipinski_violations": 0,
+    "tpsa": 63.6,
+    "rotatable_bonds": 3
+  },
+  "docking": {
+    "redock_rmsd": 1.4,
+    "box_axes": [24, 24, 24],
+    "exhaustiveness": 32,
+    "prep_tool": "meeko",
+    "version_binding": {"autodock-vina": "1.2.5", "meeko": "0.5"}
+  },
+  "stages": [
+    {"name": "structure_clean", "input": 1000, "pass": 950, "fail": 50},
+    {"name": "lipinski", "input": 950, "pass": 850, "fail": 100},
+    {"name": "veber", "input": 850, "pass": 800, "fail": 50},
+    {"name": "shortlist", "input": 800, "pass": 200, "fail": 600},
+    {"name": "docking", "input": 200, "pass": 150, "fail": 50}
+  ]
+}
